@@ -1,0 +1,99 @@
+<section class="hero" data-lid>
+  <svg class="hero-defs" width="0" height="0" aria-hidden="true">
+    <symbol id="eyes" viewBox="0 23 64 17">
+      <path d="M1 24L27.500 33.500C24.500 39 18.500 40.500 13 39C7.500 37.500 3.500 31.500 1 24ZM63 24L36.500 33.500C39.500 39 45.500 40.500 51 39C56.500 37.500 60.500 31.500 63 24Z"/>
+    </symbol>
+    <pattern id="key" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect x=".6" y=".6" width="8.8" height="8.8" rx="1.4"/>
+    </pattern>
+    <radialGradient id="hot-eye" cx=".66" cy=".56" r=".62">
+      <stop class="hot-in" offset="0"/>
+      <stop class="hot-out" offset="1"/>
+    </radialGradient>
+  </svg>
+
+  <div class="hero-stage">
+    <h1 class="hero-title">
+      <span>Close the laptop.</span>
+      <span>Your agents keep working<span class="hero-stop">.</span></span>
+    </h1>
+
+    <div class="hero-copy">
+      <p>{{PRODUCT}} is a free, open source dashboard for Claude Code. It runs on a machine that stays on, keeps every chat going there, and shows you on the laptop and the phone which one is working, which is done, and which is waiting for you.</p>
+      <div class="command" data-command>
+        <code data-command-text>curl -fsSL https://{{DOMAIN}}/install | bash</code>
+        <button type="button" data-copy>Copy</button>
+      </div>
+      <p class="hero-note">Linux and macOS. It asks before it installs anything. <a href="/install">Read the script</a> before you run it.</p>
+      <div class="hero-actions">
+        <button type="button" data-send hidden>Send it to my computer</button>
+        <a href="{{REPO_URL}}">Star on GitHub</a>
+      </div>
+    </div>
+
+    <div class="hero-scene" aria-hidden="true">
+      <i class="halo"></i>
+      <div class="laptop">
+        <div class="floor">
+          <i class="floor-shadow"></i>
+          <i class="floor-light"></i>
+        </div>
+        <div class="base">
+          <i class="slab"></i><i class="slab"></i><i class="slab"></i><i class="slab"></i><i class="slab"></i><i class="slab"></i>
+          <div class="deck">
+            <i class="hinge"></i>
+            <svg class="keys" viewBox="0 0 150 60">
+              <path fill="url(#key)" d="M0 0H150V50H0ZM0 50H40V60H0ZM100 50H150V60H100Z"/>
+              <rect x="40.6" y="50.6" width="58.8" height="8.8" rx="1.4"/>
+            </svg>
+            <i class="trackpad"></i>
+            <i class="deck-light"></i>
+          </div>
+        </div>
+        <div class="lid">
+          <i class="slab"></i><i class="slab"></i><i class="slab"></i><i class="slab"></i>
+          <div class="screen">
+            <picture>
+              <source type="image/avif" srcset="img/hero-800.avif 800w, img/hero-1200.avif 1200w, img/hero-1600.avif 1600w" sizes="62vw">
+              <img src="img/hero-1200.webp" srcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w, img/hero-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" alt="">
+            </picture>
+            <i class="screen-off"></i>
+          </div>
+          <div class="lid-back">
+            <i class="lid-spill"></i>
+            <div class="eyes">
+              <svg class="eyes-bloom"><use href="#eyes"/></svg>
+              <svg class="eyes-glow"><use href="#eyes"/></svg>
+              <svg class="eyes-core"><use href="#eyes"/></svg>
+              <svg class="eyes-hot" viewBox="0 23 64 17">
+                <path fill="url(#hot-eye)" d="M1 24L27.500 33.500C24.500 39 18.500 40.500 13 39C7.500 37.500 3.500 31.500 1 24Z"/>
+                <path fill="url(#hot-eye)" transform="matrix(-1 0 0 1 64 0)" d="M1 24L27.500 33.500C24.500 39 18.500 40.500 13 39C7.500 37.500 3.500 31.500 1 24Z"/>
+              </svg>
+            </div>
+            <i class="lid-notch"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="phone-body">
+        <picture>
+          <source type="image/avif" srcset="img/phone-sessions-560.avif">
+          <img src="img/phone-sessions-560.webp" width="560" height="1212" alt="The session list on a phone. Two chats wait for you, one is working and one is done.">
+        </picture>
+        <i class="phone-dim"></i>
+      </div>
+      <div class="notice">
+        <svg aria-hidden="true"><use href="#eyes"/></svg>
+        <p><strong>Role filter for the users table</strong> <span>Answer: should the filter stay after a reload?</span></p>
+      </div>
+    </div>
+
+    <ol class="captions">
+      <li>You start three chats before lunch.</li>
+      <li>You close the laptop. The chats run on your server, not on it.</li>
+      <li>Your phone tells you the one thing that needs you.</li>
+    </ol>
+  </div>
+</section>
