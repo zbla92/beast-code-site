@@ -1,0 +1,103 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque-latin-var.woff2") format("woff2");
+  font-weight: 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/plex-sans-v23-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/plex-sans-v23-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/plex-mono-v20-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  --night: #05070d;
+  --navy: #1c2740;
+  --paper: #f2f3f5;
+  --haze: #979ba4;
+  --machine-blue: #4f9dff;
+  --you-orange: #ff9152;
+  --done-green: #40c977;
+  --hairline: rgb(242 243 245 / 0.14);
+
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, monospace;
+
+  --weight-text: 400;
+  --weight-strong: 600;
+  --weight-code: 500;
+  --weight-display: 800;
+  --stretch-display: 75%;
+  --tracking-display: -0.02em;
+
+  --size-1: 1rem;
+  --size-2: 1.25rem;
+  --size-3: 1.563rem;
+  --size-4: 1.953rem;
+  --size-5: 2.441rem;
+  --size-6: 3.052rem;
+  --size-hero: clamp(2.75rem, 8.5vw, 7.5rem);
+  --size-body: 1.125rem;
+  --leading-body: 1.55;
+  --leading-hero: 0.95;
+  --measure: 62ch;
+
+  --grid-columns: 12;
+  --grid-gap: 24px;
+  --grid-max: 1240px;
+  --page-side: 24px;
+  --section-space: 160px;
+
+  --radius-image: 10px;
+  --radius-block: 14px;
+  --tap: 44px;
+
+  --focus-width: 2px;
+  --focus-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --section-space: 88px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--font-text);
+  font-size: var(--size-body);
+  line-height: var(--leading-body);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--you-orange);
+  outline-offset: var(--focus-offset);
+}
