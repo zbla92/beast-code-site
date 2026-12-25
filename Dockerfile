@@ -6,9 +6,11 @@ COPY . .
 RUN if [ -n "$BOOTSTRAP_REF" ]; then \
       . ./site.conf \
       && git clone --depth 1 --branch "$BOOTSTRAP_REF" "$REPO_URL" /dashboard \
-      && BOOTSTRAP_SRC=/dashboard bash build.sh; \
+      && BOOTSTRAP_SRC=/dashboard bash build.sh \
+      && RELEASE=1 BOOTSTRAP_SRC=/dashboard ./check.sh; \
     else \
-      BOOTSTRAP_SRC= bash build.sh; \
+      BOOTSTRAP_SRC= bash build.sh \
+      && echo 'No BOOTSTRAP_REF: this image serves the "not released yet" stub installer'; \
     fi
 
 FROM nginx:alpine
