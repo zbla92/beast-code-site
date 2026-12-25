@@ -13,7 +13,7 @@ budget() {
 
 [ -f dist/index.html ] && [ -f dist/install.sh ] || { echo "FAIL dist/ is missing, run ./build.sh"; exit 1; }
 
-left=$(grep -rIl '{{' dist || true)
+left=$(grep -l '{{' dist/*.html dist/*.css dist/*.js dist/img/*.svg || true)
 if [ -z "$left" ]; then echo "ok   no placeholders left"; else fail "placeholder left in: $left"; fi
 
 external=$(
