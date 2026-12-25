@@ -11,6 +11,10 @@ html {
   margin-top: var(--section-space);
 }
 
+.seg {
+  display: inline-block;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -684,43 +688,63 @@ html {
   }
 }
 
+@media (max-width: 1024px) {
+  .bar nav a {
+    justify-content: center;
+    min-width: var(--tap);
+  }
+}
+
 @media (max-width: 720px) {
   .bar nav {
-    gap: 0 22px;
+    gap: 0 16px;
   }
 
   .install .lede {
     margin-top: -24px;
   }
 
-  .install .command {
+  .command {
     flex-direction: column;
     align-items: stretch;
     padding: 8px 12px 12px;
+  }
+
+  .command button {
+    width: auto;
+  }
+
+  .hero-copy .hero-note {
+    text-wrap: pretty;
   }
 
   .terminal pre {
     font-size: 0.8em;
   }
 
-  .plate-chat img {
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: left top;
+  .plate:not(.plate-phone) picture {
+    max-width: 440px;
   }
 
-  .plate-changes img {
-    aspect-ratio: 2 / 3;
-    object-position: 84% top;
-  }
-
-  .plate-plan img {
+  .plate:not(.plate-phone) img {
+    aspect-ratio: auto;
     mask-image: none;
   }
 
-  .plate-machine img {
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: left top;
+  .plate-phone .phone-left,
+  .plate-phone .phone-right {
+    width: 38%;
+  }
+
+  .plate-phone .phone-mid {
+    width: 50%;
+  }
+
+  .plate-phone .phone-left {
+    margin-right: -13%;
+  }
+
+  .plate-phone .phone-right {
+    margin-left: -13%;
   }
 }

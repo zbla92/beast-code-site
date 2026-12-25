@@ -59,6 +59,7 @@
 }
 
 .hero-stop {
+  margin-left: 0.04em;
   color: var(--light);
 }
 
@@ -144,15 +145,16 @@
 @media (scripting: enabled) {
   .command button {
     display: block;
+    flex: none;
     align-self: stretch;
-    min-width: 88px;
+    width: 88px;
     min-height: var(--tap);
-    padding: 0 18px;
+    padding: 0 8px;
     border: 0;
     border-radius: 8px;
     background: var(--you-orange);
     color: var(--night);
-    font: var(--weight-strong) var(--size-1) / 1.2 var(--font-text);
+    font: var(--weight-strong) var(--size-1) / 1.15 var(--font-text);
     cursor: pointer;
   }
 
@@ -500,6 +502,29 @@
   margin-top: 16px;
 }
 
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .hero.armed {
+    --wait: 0;
+  }
+
+  .notice {
+    opacity: var(--wait);
+    transform: translateY(calc(-32px * (1 - var(--wait))));
+    transition: opacity 0.3s 0.3s, transform 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) 0.3s;
+  }
+
+  .hero-stop,
+  .lid-back,
+  .hero-scene .halo,
+  .floor-light {
+    transition: color 0.4s 0.3s;
+  }
+
+  .phone-dim {
+    transition: opacity 0.4s 0.3s;
+  }
+}
+
 @media (min-width: 1024px) {
   .hero {
     --w: min(37vw, 530px);
@@ -559,7 +584,8 @@
 @media (scripting: enabled) and (min-width: 721px) and (min-height: 600px) and (min-aspect-ratio: 1) and (prefers-reduced-motion: no-preference) {
   .hero {
     --lid: 0;
-    --top: calc(24px + 2 * var(--leading-hero) * var(--size-hero));
+    --size-hero: clamp(2.75rem, min(8.5vw, 13.4vh), 7.5rem);
+    --top:calc(24px + 2 * var(--leading-hero) * var(--size-hero));
     --w: min(64vw, 95vh, 1040px, (100vh - var(--top) - 84px) / 0.62);
     height: 300vh;
     view-timeline: --hero block;
@@ -620,7 +646,7 @@
   }
 
   .captions li:nth-child(1) { --in: 0.14; --out: 0.36; width: 15rem; }
-  .captions li:nth-child(2) { --in: 0.44; --out: 0.72; }
+  .captions li:nth-child(2) { --in: 0.54; --out: 0.72; }
   .captions li:nth-child(3) { --in: 0.76; --out: 2; }
 
   .phone {

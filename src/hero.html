@@ -21,10 +21,10 @@
     <div class="hero-copy">
       <p>{{PRODUCT}} is a free, open source dashboard for Claude Code. It runs on a machine that stays on, keeps every chat going there, and shows you on the laptop and the phone which one is working, which is done, and which is waiting for you.</p>
       <div class="command" data-command>
-        <code data-command-text>curl -fsSL https://{{DOMAIN}}/install | bash</code>
+        <code data-command-text><span class="seg">curl -fsSL</span> <span class="seg">https://{{DOMAIN}}</span><span class="seg">/install</span> <span class="seg">| bash</span></code>
         <button type="button" data-copy>Copy</button>
       </div>
-      <p class="hero-note">Linux and macOS. It asks before it installs anything. <a href="/install">Read the script</a> before you run it.</p>
+      <p class="hero-note">Linux, and macOS in beta. It asks before it installs anything. <a href="/install">Read the script</a> before you run it.</p>
       <div class="hero-actions">
         <button type="button" data-send hidden>Send it to my computer</button>
         <a href="{{REPO_URL}}">Star on GitHub</a>

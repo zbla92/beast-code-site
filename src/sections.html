@@ -46,6 +46,8 @@
     </div>
     <figure>
       <picture>
+        <source media="(max-width: 720px)" type="image/avif" srcset="img/narrow-chat.avif" width="548" height="894">
+        <source media="(max-width: 720px)" type="image/webp" srcset="img/narrow-chat.webp" width="548" height="894">
         <source type="image/avif" srcset="img/plate-chat-800.avif 800w, img/plate-chat-1200.avif 1200w" sizes="(max-width: 960px) 100vw, 920px">
         <img src="img/plate-chat-1200.webp" srcset="img/plate-chat-800.webp 800w, img/plate-chat-1200.webp 1200w" sizes="(max-width: 960px) 100vw, 920px" width="1200" height="726" loading="lazy" alt="A chat: the request, a short plan, six folded steps and the answer with a follow-up question.">
       </picture>
@@ -59,6 +61,8 @@
     </div>
     <figure>
       <picture>
+        <source media="(max-width: 720px)" type="image/avif" srcset="img/narrow-changes.avif" width="540" height="820">
+        <source media="(max-width: 720px)" type="image/webp" srcset="img/narrow-changes.webp" width="540" height="820">
         <source type="image/avif" srcset="img/plate-changes-800.avif 800w, img/plate-changes-1066.avif 1066w" sizes="(max-width: 960px) 100vw, 820px">
         <img src="img/plate-changes-1066.webp" srcset="img/plate-changes-800.webp 800w, img/plate-changes-1066.webp 1066w" sizes="(max-width: 960px) 100vw, 820px" width="1066" height="1006" loading="lazy" alt="The changes view: three uncommitted files and their diff, line by line.">
       </picture>
@@ -72,6 +76,8 @@
     </div>
     <figure>
       <picture>
+        <source media="(max-width: 720px)" type="image/avif" srcset="img/phone-plan-527.avif" width="527" height="928">
+        <source media="(max-width: 720px)" type="image/webp" srcset="img/phone-plan-527.webp" width="527" height="928">
         <source type="image/avif" srcset="img/plate-plan-800.avif 800w, img/plate-plan-1200.avif 1200w" sizes="(max-width: 960px) 180vw, 1140px">
         <img src="img/plate-plan-1200.webp" srcset="img/plate-plan-800.webp 800w, img/plate-plan-1200.webp 1200w" sizes="(max-width: 960px) 180vw, 1140px" width="1200" height="760" loading="lazy" alt="A plan beside a chat: phases, tasks, a passed test run and one open question.">
       </picture>
@@ -85,6 +91,8 @@
     </div>
     <figure>
       <picture>
+        <source media="(max-width: 720px)" type="image/avif" srcset="img/narrow-machine.avif" width="732" height="1238">
+        <source media="(max-width: 720px)" type="image/webp" srcset="img/narrow-machine.webp" width="732" height="1238">
         <source type="image/avif" srcset="img/plate-machine-800.avif 800w, img/plate-machine-1200.avif 1200w, img/plate-machine-1600.avif 1600w" sizes="(max-width: 960px) 100vw, 1140px">
         <img src="img/plate-machine-1200.webp" srcset="img/plate-machine-800.webp 800w, img/plate-machine-1200.webp 1200w, img/plate-machine-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 1140px" width="1600" height="1086" loading="lazy" alt="The machine screen: CPU, memory, GPU, network and disk, spend and usage limits, and three running dev servers.">
       </picture>
@@ -119,7 +127,7 @@
   <h2 id="install-title">One command, then a conversation.</h2>
   <p class="lede">Most tools hand you a README. This one hands you Claude Code, already open in your terminal, with one job: get {{PRODUCT}} running on this machine and tell you honestly what is still missing.</p>
   <div class="command" data-command>
-    <code data-command-text>curl -fsSL https://{{DOMAIN}}/install | bash</code>
+    <code data-command-text><span class="seg">curl -fsSL</span> <span class="seg">https://{{DOMAIN}}</span><span class="seg">/install</span> <span class="seg">| bash</span></code>
     <button type="button" data-copy>Copy</button>
   </div>
 
@@ -143,7 +151,7 @@
     </div>
 
     <div class="terminal" role="group" aria-label="What you see in the terminal">
-      <pre><span class="prompt">$ curl -fsSL https://{{DOMAIN}}/install | bash</span>
+      <pre><span class="prompt"><span class="seg">$ curl -fsSL</span> <span class="seg">https://{{DOMAIN}}</span><span class="seg">/install</span> <span class="seg">| bash</span></span>
 This sets up {{PRODUCT}} on this machine. It asks before it installs anything.
   git           found
   curl          found
@@ -188,7 +196,7 @@ Run it? [y/N]</pre>
     </div>
     <div>
       <h3>Honest about traffic.</h3>
-      <p>Your Claude chats go to Anthropic exactly as Claude Code sends them, and Codex chats go to OpenAI. {{PRODUCT}} itself asks Anthropic for your usage limits and for new Claude Code versions, and GitHub for new {{PRODUCT}} versions; that last check has an off switch. Phone notifications, if you turn them on, go through your browser's push service.</p>
+      <p>Your Claude chats go to Anthropic exactly as Claude Code sends them, and Codex chats go to OpenAI. {{PRODUCT}} itself asks Anthropic for your usage limits and for new Claude Code versions, and GitHub for new {{PRODUCT}} versions; that last check has an off switch. Bots you give your own OpenAI or xAI key send their messages there, and Claude Code is kept up to date unless you switch that off. Phone notifications, if you turn them on, go through your browser's push service.</p>
     </div>
   </div>
   <div class="needs">
@@ -220,7 +228,7 @@ Run it? [y/N]</pre>
   <details>
     <summary>Can I read the script first?</summary>
     <p>Yes, <a href="/install">here it is</a>. It is one file, it shows what it will install and asks first, sudo commands included, and it opens nothing to the internet. To download, read and then run it:</p>
-    <pre><code>curl -fsSL https://{{DOMAIN}}/install -o beast-dash-install.sh
+    <pre><code><span class="seg">curl -fsSL</span> <span class="seg">https://{{DOMAIN}}</span><span class="seg">/install</span> <span class="seg">-o beast-dash-install.sh</span>
 less beast-dash-install.sh
 bash beast-dash-install.sh</code></pre>
   </details>
