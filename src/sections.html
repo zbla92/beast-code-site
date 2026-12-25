@@ -1,30 +1,29 @@
 <section class="story section wrap" aria-labelledby="story-title">
-  <h2 id="story-title">The sim rig is still waiting.</h2>
+  <h2 id="story-title">A good machine was sitting unused.</h2>
   <div class="story-text">
-    <p>I put together a proper gaming PC for a racing rig. Ryzen 7, RTX 4070 SUPER, more fans than I needed. Then AI happened. I was on it 20 hours a day, the wheel collected dust, and that machine sat under the desk doing nothing.</p>
-    <p>That bugged me. So I put it to work. Now it runs everything: databases, servers, backends, frontends, and the Claude agents that do most of the typing. Whatever I want from it is one prompt away.</p>
-    <p>Then I got tired of a terminal full of tabs, not knowing which chat was done and which one had been waiting for a yes since lunch. So I had the beast build a dashboard for itself. That is {{PRODUCT}}.</p>
+    <p>I built a gaming PC for a sim rig: Ryzen 7, RTX 4070 SUPER. Then work on AI took over, up to 20 hours a day, and there was no time left to drive. The most powerful computer I own was sitting around doing nothing.</p>
+    <p>So I put it to use. It now runs the databases, backends and frontends I work on, and the Claude agents that write most of the code. I send a prompt from wherever I am, and the work happens at home.</p>
+    <p>With several agents running at once, terminal tabs stopped being enough. I could not tell which chat had finished and which one was waiting for my approval. I built {{PRODUCT}} to see all of it in one place.</p>
   </div>
 </section>
 
 <section class="split section wrap" aria-labelledby="split-title">
-  <h2 id="split-title">My laptop does almost nothing now.</h2>
+  <h2 id="split-title">The heavy work moved off my laptop.</h2>
   <div class="split-cols">
     <div>
-      <h3>The MacBook, in a café</h3>
+      <h3>The MacBook I carry</h3>
       <ul>
-        <li>Shows a browser tab</li>
-        <li>Lasts ten hours on battery</li>
+        <li>Opens the dashboard in a browser</li>
+        <li>Lasts about ten hours on battery</li>
       </ul>
     </div>
     <div>
-      <h3>The beast, at home</h3>
+      <h3>The gaming PC at home</h3>
       <ul>
         <li>Runs the databases, backends and dev servers</li>
-        <li>Runs every agent, all at the same time</li>
-        <li>Runs Hugging Face models on its own GPU</li>
-        <li>Chews through my video edits</li>
-        <li>Gets hot and loud where I can't hear it</li>
+        <li>Runs several agents at the same time</li>
+        <li>Runs Hugging Face models on the GPU</li>
+        <li>Handles video editing</li>
       </ul>
     </div>
   </div>
@@ -32,9 +31,9 @@
 
 <section class="phones section wrap" id="features" aria-labelledby="phones-title">
   <div class="phones-text">
-    <h2 id="phones-title">I test from the bus.</h2>
-    <p>And from the car, the beach, and next to a parked bike. I tether, open the dashboard, see which chat is stuck and answer it. Then I read the diff and open the app it just changed, running at home, on my phone.</p>
-    <p>If it is one prompt away at the desk, it is one prompt away in seat 14.</p>
+    <h2 id="phones-title">It works from a phone too.</h2>
+    <p>On a bus, in a café or at the beach, I open the dashboard, see which chat needs an answer, and reply. Then I read the diff and test the app it just changed, on the same phone.</p>
+    <p>The servers, the databases and the agents keep running at home. The phone only needs a connection.</p>
   </div>
   <figure>
     <picture>
@@ -61,7 +60,7 @@
         <strong>Idempotency key on new orders</strong>
         <p><b>Working</b> <span>You: the same order must never be saved twice</span></p>
       </div>
-      <p class="meaning">Claude is on it. Go get a coffee.</p>
+      <p class="meaning">Claude is working. Nothing for you to do.</p>
     </li>
     <li class="state state-answer">
       <div class="row">
@@ -69,7 +68,7 @@
         <strong>Role filter for the users table</strong>
         <p><b>Answer</b> <span>Should the filter stay after a reload?</span></p>
       </div>
-      <p class="meaning">It asked you something and waits for the reply.</p>
+      <p class="meaning">It asked a question and waits for your reply.</p>
     </li>
     <li class="state state-allow">
       <div class="row">
@@ -77,7 +76,7 @@
         <strong>Checkout on small screens</strong>
         <p><b>Allow</b> <span>npm run build</span></p>
       </div>
-      <p class="meaning">It wants to run a command and needs your yes.</p>
+      <p class="meaning">It wants to run a command and needs your approval.</p>
     </li>
     <li class="state state-done">
       <div class="row">
@@ -85,7 +84,7 @@
         <strong>Cart quantities</strong>
         <p><b>Done</b> <span>Quantities work: adding the same product raises its quantity</span></p>
       </div>
-      <p class="meaning">Finished. Read it when you feel like it.</p>
+      <p class="meaning">Finished and ready to read.</p>
     </li>
   </ul>
 </section>
@@ -93,7 +92,7 @@
 <section class="desk section wrap" aria-labelledby="desk-title">
   <div class="desk-head">
     <h2 id="desk-title">Talk to it like a chat.</h2>
-    <p>Your message, the reply, and the steps in between folded into one line you can open. Attach a file, dictate, pick the model. There is no web terminal to squint at.</p>
+    <p>Your message, the reply, and the steps in between folded into one line you can open. You can attach a file, dictate, or pick the model.</p>
   </div>
   <figure class="shot">
     <picture>
@@ -127,12 +126,12 @@
     </div>
   </div>
 
-  <p class="also">Also in the box, all optional: Codex chats next to Claude ones, a second Claude login for work, voice input with a local Whisper model, and push notifications.</p>
+  <p class="also">Also included, all optional: Codex chats next to Claude ones, a second Claude login for work, voice input with a local Whisper model, and push notifications.</p>
 </section>
 
 <section class="install section wrap" id="install" aria-labelledby="install-title">
   <h2 id="install-title">One command, then a conversation.</h2>
-  <p class="lede">Most tools hand you a README and wish you luck. This one opens Claude Code in your terminal and lets it do the setup with you: it asks what you want, installs that, and tells you honestly what is still missing.</p>
+  <p class="lede">The installer opens Claude Code in your terminal, and Claude does the setup with you. It asks what you want, installs that, and lists what is still missing.</p>
   <div class="command" data-command>
     <code data-command-text><span class="seg">curl -fsSL</span> <span class="seg">https://{{DOMAIN}}</span><span class="seg">/install</span> <span class="seg">| bash</span></code>
     <button type="button" data-copy>Copy</button>
@@ -154,7 +153,7 @@
           <p>You get the link to your dashboard and a short list of what is not set up yet, with the way to add each thing later.</p>
         </li>
       </ol>
-      <p>Already installed? The same command notices and offers the update instead. Hate it? <code>./install.sh --uninstall</code> takes the service out again.</p>
+      <p>Already installed? The same command notices and offers the update instead. To remove the service, run <code>./install.sh --uninstall</code>.</p>
     </div>
 
     <div class="terminal" role="group" aria-label="What you see in the terminal">
@@ -186,12 +185,12 @@ Run it? [y/N]</pre>
       <li>Opens nothing to the internet.</li>
     </ul>
     <p>sha256 of the script: <code class="sha">{{INSTALL_SHA256}}</code>. Source: <a href="{{REPO_URL}}/blob/{{BOOTSTRAP_REF}}/bootstrap.sh"><code>bootstrap.sh</code> in the repository</a>.</p>
-    <p>Rather do it yourself? <code>git clone {{REPO_URL}} ~/beast-dash &amp;&amp; cd ~/beast-dash &amp;&amp; ./install.sh</code>, or <code>./install-mac.sh</code> on a Mac, and <a href="{{REPO_URL}}/blob/{{BOOTSTRAP_REF}}/docs/guide/install.md">the install guide</a>.</p>
+    <p>To install by hand: <code>git clone {{REPO_URL}} ~/beast-dash &amp;&amp; cd ~/beast-dash &amp;&amp; ./install.sh</code>, or <code>./install-mac.sh</code> on a Mac, and <a href="{{REPO_URL}}/blob/{{BOOTSTRAP_REF}}/docs/guide/install.md">the install guide</a>.</p>
   </div>
 </section>
 
 <section class="yours section wrap" aria-labelledby="yours-title">
-  <h2 id="yours-title">It runs on your machine, not on mine.</h2>
+  <h2 id="yours-title">It runs on your machine.</h2>
   <div class="yours-statements">
     <div>
       <h3>No dependencies.</h3>
@@ -202,7 +201,7 @@ Run it? [y/N]</pre>
       <p>It listens on localhost and on your Tailscale network, and refuses every other address. It does not listen on a public IP, and it refuses requests that come through Tailscale Funnel.</p>
     </div>
     <div>
-      <h3>Honest about traffic.</h3>
+      <h3>What it connects to.</h3>
       <p>Your Claude chats go to Anthropic exactly as Claude Code sends them, and Codex chats go to OpenAI. {{PRODUCT}} itself asks Anthropic for your usage limits and for new Claude Code versions, and GitHub for new {{PRODUCT}} versions; that last check has an off switch. Bots you give your own OpenAI or xAI key send their messages there, and Claude Code is kept up to date unless you switch that off. Phone notifications, if you turn them on, go through your browser's push service.</p>
     </div>
   </div>
@@ -226,7 +225,7 @@ Run it? [y/N]</pre>
   </details>
   <details>
     <summary>Do I need a gaming PC?</summary>
-    <p>No. Anything that stays on will do: an old desktop, a mini PC, a VPS. Claude itself runs at Anthropic, so the dashboard needs very little. The beefy part is for what you put next to it, like builds, databases and your own models.</p>
+    <p>No. Anything that stays on will do: an old desktop, a mini PC, a VPS. Claude itself runs at Anthropic, so the dashboard needs very little. A stronger machine helps with what you run next to it, like builds, databases and your own models.</p>
   </details>
   <details>
     <summary>Do I need Tailscale?</summary>
@@ -270,8 +269,8 @@ bash beast-dash-install.sh</code></pre>
 </section>
 
 <section class="credit section wrap" aria-label="Who made it">
-  <h2>You have a machine doing nothing too, don't you?</h2>
-  <p>There is no company here, no paid plan and nothing to sign up for. I use {{PRODUCT}} all day, so I shared it. Try it, and if it breaks, tell me.</p>
+  <h2>Put your idle machine to work.</h2>
+  <p>I use {{PRODUCT}} every day for my own work and share it for free. There is no paid plan and nothing to sign up for. If something breaks, open an issue and I will look at it.</p>
   <p>Made by <a href="{{CREATOR_URL}}">{{CREATOR_NAME}}</a> and {{MAKER}}.</p>
   <div class="credit-links">
     <a class="star" href="#install">Install it</a>

@@ -1,18 +1,17 @@
-.hero-top {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  column-gap: 56px;
-  align-items: end;
-  padding-top: 40px;
+.hero {
+  padding-top: 48px;
 }
 
-.hero-copy {
-  align-self: center;
-  padding-bottom: 56px;
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 56px;
+  align-items: start;
+  margin-bottom: 64px;
 }
 
 .hero h1 {
-  margin: 0 0 28px;
+  margin: 0 0 36px;
   font-family: var(--font-display);
   font-size: var(--size-hero);
   font-weight: var(--weight-display);
@@ -31,7 +30,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 28px;
   padding: 8px 8px 8px 20px;
   border-radius: var(--radius-block);
   background: var(--navy);
@@ -53,7 +51,7 @@
   display: none;
 }
 
-.hero-copy .hero-note {
+.hero .hero-note {
   margin: 14px 0 0;
   color: var(--haze);
   font-size: var(--size-1);
@@ -114,45 +112,6 @@
   }
 }
 
-.hero-beast {
-  margin: 0;
-}
-
-.beast {
-  display: block;
-  width: 100%;
-  max-height: 72vh;
-  min-height: 420px;
-}
-
-.beast-body,
-.beast-fan {
-  fill: var(--machine-blue);
-}
-
-.beast-hole {
-  fill: var(--night);
-}
-
-.beast-load {
-  fill: #d6e7ff;
-}
-
-.beast-load rect {
-  opacity: 0.35;
-  transition: opacity 0.45s linear;
-}
-
-.hero-beast figcaption {
-  max-width: 24em;
-  margin: 0 auto 20px;
-  color: var(--haze);
-  font-size: var(--size-1);
-  line-height: 1.45;
-  text-align: center;
-  text-wrap: balance;
-}
-
 .shot {
   margin: 0;
 }
@@ -173,33 +132,17 @@
   font-size: var(--size-1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .beast-fan {
-    animation: spin 2.4s linear infinite;
-  }
-}
-
-@keyframes spin {
-  to { rotate: 1turn; }
-}
-
 @media (max-width: 960px) {
-  .hero-top {
-    display: block;
+  .hero {
     padding-top: 16px;
   }
 
-  .hero-copy {
-    padding-bottom: 40px;
+  .hero-top {
+    display: block;
+    margin-bottom: 48px;
   }
 
-  .beast {
-    width: min(78%, 400px);
-    min-height: 0;
-    margin-inline: auto;
-  }
-
-  .hero-beast figcaption {
-    margin-bottom: 24px;
+  .hero-install {
+    margin-top: 28px;
   }
 }

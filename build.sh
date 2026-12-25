@@ -25,7 +25,6 @@ images=$(cat src/img/* | cksum)
 subst+=(-e "s#(img/[a-z0-9-]+\\.(avif|webp|png|svg))#\\1?v=${images%% *}#g")
 
 cat src/head.html src/hero.html src/sections.html src/foot.html | sed -E "${subst[@]}" > dist/index.html
-cp src/cores.json dist/
 for file in src/*.css src/*.js; do
   sed -E "${subst[@]}" "$file" > "dist/${file#src/}"
 done

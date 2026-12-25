@@ -675,7 +675,7 @@ html {
     width: auto;
   }
 
-  .hero-copy .hero-note {
+  .hero .hero-note {
     text-wrap: pretty;
   }
 
