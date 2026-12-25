@@ -1,0 +1,259 @@
+<section class="states section wrap" aria-labelledby="states-title">
+  <h2 id="states-title">One word tells you where a chat stands.</h2>
+  <ul>
+    <li class="state state-working">
+      <div class="row">
+        <i class="dot" aria-hidden="true"></i>
+        <strong>Idempotency key on new orders</strong>
+        <p><b>Working</b> <span>You: the same order must never be saved twice</span></p>
+      </div>
+      <p class="meaning">Claude is on it. Nothing for you to do.</p>
+    </li>
+    <li class="state state-answer">
+      <div class="row">
+        <i class="dot" aria-hidden="true"></i>
+        <strong>Role filter for the users table</strong>
+        <p><b>Answer</b> <span>Should the filter stay after a reload?</span></p>
+      </div>
+      <p class="meaning">It asked you a question and waits for the reply.</p>
+    </li>
+    <li class="state state-allow">
+      <div class="row">
+        <i class="dot" aria-hidden="true"></i>
+        <strong>Checkout on small screens</strong>
+        <p><b>Allow</b> <span>npm run build</span></p>
+      </div>
+      <p class="meaning">It wants to run a command and needs your yes.</p>
+    </li>
+    <li class="state state-done">
+      <div class="row">
+        <i class="dot" aria-hidden="true"></i>
+        <strong>Cart quantities</strong>
+        <p><b>Done</b> <span>Quantities work: adding the same product raises its quantity</span></p>
+      </div>
+      <p class="meaning">It finished. Read the result when you have time.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="features section" id="features" aria-labelledby="features-title">
+  <h2 class="sr-only" id="features-title">Features</h2>
+
+  <article class="plate plate-chat wrap">
+    <div class="plate-text">
+      <h3>Talk to it like a chat.</h3>
+      <p>Every session is a conversation: your message, the reply, and the steps in between folded into one line you can open. Attach a file, dictate, pick the model. There is no web terminal to squint at.</p>
+    </div>
+    <figure>
+      <picture>
+        <source type="image/avif" srcset="img/plate-chat-800.avif 800w, img/plate-chat-1200.avif 1200w" sizes="(max-width: 960px) 100vw, 920px">
+        <img src="img/plate-chat-1200.webp" srcset="img/plate-chat-800.webp 800w, img/plate-chat-1200.webp 1200w" sizes="(max-width: 960px) 100vw, 920px" width="1200" height="726" loading="lazy" alt="A chat: the request, a short plan, six folded steps and the answer with a follow-up question.">
+      </picture>
+    </figure>
+  </article>
+
+  <article class="plate plate-changes wrap">
+    <div class="plate-text">
+      <h3>See exactly what changed.</h3>
+      <p>The diff sits beside the conversation: every file the agent touched, line by line, before you commit anything.</p>
+    </div>
+    <figure>
+      <picture>
+        <source type="image/avif" srcset="img/plate-changes-800.avif 800w, img/plate-changes-1066.avif 1066w" sizes="(max-width: 960px) 100vw, 820px">
+        <img src="img/plate-changes-1066.webp" srcset="img/plate-changes-800.webp 800w, img/plate-changes-1066.webp 1066w" sizes="(max-width: 960px) 100vw, 820px" width="1066" height="1006" loading="lazy" alt="The changes view: three uncommitted files and their diff, line by line.">
+      </picture>
+    </figure>
+  </article>
+
+  <article class="plate plate-plan wrap">
+    <div class="plate-text">
+      <h3>Follow the plan.</h3>
+      <p>Long work runs as a plan with phases and tasks. You see which task is running, which passed its checks, and the one question that blocks the next step. Plans are optional; the installer asks.</p>
+    </div>
+    <figure>
+      <picture>
+        <source type="image/avif" srcset="img/plate-plan-800.avif 800w, img/plate-plan-1200.avif 1200w" sizes="(max-width: 960px) 180vw, 1140px">
+        <img src="img/plate-plan-1200.webp" srcset="img/plate-plan-800.webp 800w, img/plate-plan-1200.webp 1200w" sizes="(max-width: 960px) 180vw, 1140px" width="1200" height="760" loading="lazy" alt="A plan beside a chat: phases, tasks, a passed test run and one open question.">
+      </picture>
+    </figure>
+  </article>
+
+  <article class="plate plate-machine wrap">
+    <div class="plate-text">
+      <h3>The whole machine on one screen.</h3>
+      <p>CPU, memory, disk, network, and the GPU if it is an NVIDIA one. The dev servers that are running, and on which ports. What today would have cost at API prices and how much of your usage limit is left.</p>
+    </div>
+    <figure>
+      <picture>
+        <source type="image/avif" srcset="img/plate-machine-800.avif 800w, img/plate-machine-1200.avif 1200w, img/plate-machine-1600.avif 1600w" sizes="(max-width: 960px) 100vw, 1140px">
+        <img src="img/plate-machine-1200.webp" srcset="img/plate-machine-800.webp 800w, img/plate-machine-1200.webp 1200w, img/plate-machine-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 1140px" width="1600" height="1086" loading="lazy" alt="The machine screen: CPU, memory, GPU, network and disk, spend and usage limits, and three running dev servers.">
+      </picture>
+    </figure>
+  </article>
+
+  <article class="plate plate-phone wrap">
+    <div class="plate-text">
+      <h3>It fits a phone.</h3>
+      <p>The same dashboard, made for one thumb. Answer a question, allow a command or read a diff from wherever you are.</p>
+    </div>
+    <figure>
+      <picture class="phone-left">
+        <source type="image/avif" srcset="img/phone-chat-560.avif">
+        <img src="img/phone-chat-560.webp" width="560" height="1052" loading="lazy" alt="A chat on a phone.">
+      </picture>
+      <picture class="phone-mid">
+        <source type="image/avif" srcset="img/phone-sessions-560.avif">
+        <img src="img/phone-sessions-560.webp" width="560" height="1212" loading="lazy" alt="The session list on a phone, with the chats that wait for you marked.">
+      </picture>
+      <picture class="phone-right">
+        <source type="image/avif" srcset="img/phone-changes-560.avif">
+        <img src="img/phone-changes-560.webp" width="560" height="1212" loading="lazy" alt="A diff on a phone.">
+      </picture>
+    </figure>
+  </article>
+
+  <p class="also wrap">Also in the box, all optional: Codex chats next to Claude ones, a second Claude login for work, voice input with a local Whisper model, and push notifications.</p>
+</section>
+
+<section class="install section wrap" id="install" aria-labelledby="install-title">
+  <h2 id="install-title">One command, then a conversation.</h2>
+  <p class="lede">Most tools hand you a README. This one hands you Claude Code, already open in your terminal, with one job: get {{PRODUCT}} running on this machine and tell you honestly what is still missing.</p>
+  <div class="command" data-command>
+    <code data-command-text>curl -fsSL https://{{DOMAIN}}/install | bash</code>
+    <button type="button" data-copy>Copy</button>
+  </div>
+
+  <div class="install-cols">
+    <div>
+      <ol class="steps">
+        <li>
+          <h3>It checks.</h3>
+          <p>Node, tmux, git and Claude Code. Whatever is missing is listed with the exact command, and installed only after you say yes.</p>
+        </li>
+        <li>
+          <h3>It asks.</h3>
+          <p>Is this a server, or the computer you sit at? Do you want Tailscale, so your phone can reach it? Minimal setup, the recommended one, or feature by feature? Where is your code?</p>
+        </li>
+        <li>
+          <h3>It installs and reports.</h3>
+          <p>You get the link to your dashboard and a short list of what is not set up yet, with the way to add each thing later.</p>
+        </li>
+      </ol>
+      <p>Already installed? The same command notices and offers the update instead.</p>
+    </div>
+
+    <div class="terminal" role="group" aria-label="What you see in the terminal">
+      <pre><span class="prompt">$ curl -fsSL https://{{DOMAIN}}/install | bash</span>
+This sets up {{PRODUCT}} on this machine. It asks before it installs anything.
+  git           found
+  curl          found
+  tmux          missing   sudo apt-get install -y tmux
+  Node 18+      found
+  Claude Code   found
+  after logout  off       sudo loginctl enable-linger &lt;user&gt;
+Install what is missing? [y/N] y
+Downloading to ~/beast-dash
+Claude Code is signed in.
+Claude Code opens now. It may first ask for a theme and whether you trust this folder. If it then waits silently, type: start</pre>
+      <pre>These steps need your password. Each command is shown first.
+  sudo tailscale up --qr --timeout 300s
+Run it? [y/N]</pre>
+    </div>
+  </div>
+
+  <div class="changes">
+    <h3>What the script changes</h3>
+    <ul>
+      <li>Clones the repository to <code>~/beast-dash</code>.</li>
+      <li>Adds a user service so the dashboard starts by itself: with the machine on Linux (systemd), when you log in on macOS (launchd).</li>
+      <li>Adds {{PRODUCT}} hooks to your Claude Code settings, so chats can report their state, and links a few <code>bd-</code> commands into <code>~/.local/bin</code>.</li>
+      <li>Uses sudo for missing packages, for keeping the service alive after you log out, and for the Tailscale steps you ask for. Each command is shown first.</li>
+      <li>Opens nothing to the internet.</li>
+    </ul>
+    <p>sha256 of the script: <code class="sha">{{INSTALL_SHA256}}</code>. Source: <a href="{{REPO_URL}}/blob/{{BOOTSTRAP_REF}}/bootstrap.sh"><code>bootstrap.sh</code> in the repository</a>.</p>
+    <p>Rather do it yourself? <code>git clone {{REPO_URL}} ~/beast-dash &amp;&amp; cd ~/beast-dash &amp;&amp; ./install.sh</code>, or <code>./install-mac.sh</code> on a Mac, and <a href="{{REPO_URL}}/blob/{{BOOTSTRAP_REF}}/docs/guide/install.md">the install guide</a>.</p>
+  </div>
+</section>
+
+<section class="yours section wrap" aria-labelledby="yours-title">
+  <h2 id="yours-title">It runs on your machine, not on ours.</h2>
+  <div class="yours-statements">
+    <div>
+      <h3>No dependencies.</h3>
+      <p>A small Node server with zero npm dependencies. No account with us and no server of ours in the middle.</p>
+    </div>
+    <div>
+      <h3>Closed by default.</h3>
+      <p>It listens on localhost and on your Tailscale network, and refuses every other address. It does not listen on a public IP, and it refuses requests that come through Tailscale Funnel.</p>
+    </div>
+    <div>
+      <h3>Honest about traffic.</h3>
+      <p>Your Claude chats go to Anthropic exactly as Claude Code sends them, and Codex chats go to OpenAI. {{PRODUCT}} itself asks Anthropic for your usage limits and for new Claude Code versions, and GitHub for new {{PRODUCT}} versions; that last check has an off switch. Phone notifications, if you turn them on, go through your browser's push service.</p>
+    </div>
+  </div>
+  <div class="needs">
+    <h3>Requirements</h3>
+    <ul>
+      <li>Linux with systemd, or macOS. macOS is in beta: it has not been tested on a real Mac yet.</li>
+      <li>Node 18 or newer.</li>
+      <li>tmux.</li>
+      <li>Claude Code with a Pro, Max, Team or Enterprise plan, or an Anthropic Console account for API billing.</li>
+      <li>Tailscale if you want it on your phone.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq section wrap" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">FAQ</h2>
+  <details>
+    <summary>Is it really free?</summary>
+    <p>Yes. MIT licence, no paid tier, no account. You pay Anthropic for Claude as you already do.</p>
+  </details>
+  <details>
+    <summary>Do I need Tailscale?</summary>
+    <p>No. Without it the dashboard answers on localhost only. On your own computer that is all you need. On a server you open it through an SSH tunnel, and the installer gives you the exact line. With Tailscale you also get it on your phone. Turn on HTTPS and it can send push notifications too.</p>
+  </details>
+  <details>
+    <summary>Can I run it on my laptop?</summary>
+    <p>Yes, but a sleeping laptop stops the chats. {{PRODUCT}} is made for a machine that stays on: a home server, a mini PC, a VPS. On a Mac it is in beta.</p>
+  </details>
+  <details>
+    <summary>Can I read the script first?</summary>
+    <p>Yes, <a href="/install">here it is</a>. It is one file, it shows what it will install and asks first, sudo commands included, and it opens nothing to the internet. To download, read and then run it:</p>
+    <pre><code>curl -fsSL https://{{DOMAIN}}/install -o beast-dash-install.sh
+less beast-dash-install.sh
+bash beast-dash-install.sh</code></pre>
+  </details>
+  <details>
+    <summary>What can Claude do during the install?</summary>
+    <p>It asks the questions, runs {{PRODUCT}}'s own setup tool and explains what happened. As in any Claude Code chat, read-only commands run without asking. Before anything else that changes your machine, Claude Code asks you, unless your own settings already allow it. It never sees your password: the few sudo steps run in your terminal, outside the chat.</p>
+  </details>
+  <details>
+    <summary>Can I put it on the public internet?</summary>
+    <p>No, it is not built for that. It listens only on localhost and your tailnet, and refuses Tailscale Funnel. There is no password by default: being on your machine or your tailnet is the key. You can also pair your devices and refuse every device that is not paired.</p>
+  </details>
+  <details>
+    <summary>Does it work with Codex?</summary>
+    <p>Yes. Install the Codex CLI (version 0.164), add a Codex login in Settings, and its chats run next to the Claude ones.</p>
+  </details>
+  <details>
+    <summary>How do I update or remove it?</summary>
+    <p>Run the install command again, or <code>./install.sh --update</code> in the install folder. <code>./install.sh --uninstall</code> removes the service and tells you how to remove the hooks; your settings stay in the <code>state</code> folder. On a Mac the script is <code>./install-mac.sh</code>.</p>
+  </details>
+  <details>
+    <summary>How is it different from other agent dashboards?</summary>
+    <p>{{PRODUCT}} has no terminal in the browser. You get chats, plans with tasks and open questions, the diff next to the conversation, your usage limits and spend, and the machine itself. And the install is a conversation.</p>
+  </details>
+  <details>
+    <summary>Is this an Anthropic product?</summary>
+    <p>No. {{PRODUCT}} is an independent open source project, not affiliated with or endorsed by Anthropic. It runs the Claude Code that you install and sign in to yourself.</p>
+  </details>
+</section>
+
+<section class="credit section wrap" aria-label="Credit">
+  <p>{{PRODUCT}} by {{MAKER}}, created by <a href="{{CREATOR_URL}}">{{CREATOR_NAME}}</a>. Built for daily use, shared for free.</p>
+  <div class="credit-links">
+    <a class="star" href="{{REPO_URL}}">Star it on GitHub</a>
+    <a href="{{REPO_URL}}/issues">Report a bug</a>
+  </div>
+</section>
