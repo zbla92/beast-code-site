@@ -17,13 +17,17 @@ sha=${sha%% *}
 subst=()
 for key in PRODUCT MAKER DOMAIN REPO_URL BOOTSTRAP_REF CREATOR_NAME CREATOR_URL; do
   value=$(printf '%s' "${!key}" | sed -e 's/[\\&|]/\\&/g')
-  subst+=(-e "s|{{$key}}|$value|g")
+  subst+=(-e "s|\{\{$key\}\}|$value|g")
 done
-subst+=(-e "s|{{INSTALL_SHA256}}|$sha|g")
+subst+=(-e "s|\{\{INSTALL_SHA256\}\}|$sha|g")
 
-cat src/head.html src/hero.html src/sections.html src/foot.html | sed "${subst[@]}" > dist/index.html
+images=$(cat src/img/* | cksum)
+subst+=(-e "s#(img/[a-z0-9-]+\\.(avif|webp|png|svg))#\\1?v=${images%% *}#g")
+
+cat src/head.html src/hero.html src/sections.html src/foot.html | sed -E "${subst[@]}" > dist/index.html
+cp src/cores.json dist/
 for file in src/*.css src/*.js; do
-  sed "${subst[@]}" "$file" > "dist/${file#src/}"
+  sed -E "${subst[@]}" "$file" > "dist/${file#src/}"
 done
 
 echo "build: dist/ ready, install.sh from $bootstrap"

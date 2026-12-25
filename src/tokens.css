@@ -56,7 +56,7 @@
   --size-4: 1.953rem;
   --size-5: 2.441rem;
   --size-6: 3.052rem;
-  --size-hero: clamp(2.75rem, 8.5vw, 7.5rem);
+  --size-hero: clamp(3.25rem, 8.4vw, 7.75rem);
   --size-body: 1.125rem;
   --leading-body: 1.55;
   --leading-hero: 0.95;
@@ -66,9 +66,9 @@
   --grid-gap: 24px;
   --grid-max: 1240px;
   --page-side: 24px;
-  --section-space: 160px;
+  --section-space: 136px;
 
-  --radius-image: 10px;
+  --radius-image: 12px;
   --radius-block: 14px;
   --tap: 44px;
 

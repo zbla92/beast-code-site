@@ -1,3 +1,57 @@
+<section class="story section wrap" aria-labelledby="story-title">
+  <h2 id="story-title">The sim rig is still waiting.</h2>
+  <div class="story-text">
+    <p>I put together a proper gaming PC for a racing rig. Ryzen 7, RTX 4070 SUPER, more fans than I needed. Then AI happened. I was on it 20 hours a day, the wheel collected dust, and that machine sat under the desk doing nothing.</p>
+    <p>That bugged me. So I put it to work. Now it runs everything: databases, servers, backends, frontends, and the Claude agents that do most of the typing. Whatever I want from it is one prompt away.</p>
+    <p>Then I got tired of a terminal full of tabs, not knowing which chat was done and which one had been waiting for a yes since lunch. So I had the beast build a dashboard for itself. That is {{PRODUCT}}.</p>
+  </div>
+</section>
+
+<section class="split section wrap" aria-labelledby="split-title">
+  <h2 id="split-title">My laptop does almost nothing now.</h2>
+  <div class="split-cols">
+    <div>
+      <h3>The MacBook, in a café</h3>
+      <ul>
+        <li>Shows a browser tab</li>
+        <li>Lasts ten hours on battery</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The beast, at home</h3>
+      <ul>
+        <li>Runs the databases, backends and dev servers</li>
+        <li>Runs every agent, all at the same time</li>
+        <li>Runs Hugging Face models on its own GPU</li>
+        <li>Chews through my video edits</li>
+        <li>Gets hot and loud where I can't hear it</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="phones section wrap" id="features" aria-labelledby="phones-title">
+  <div class="phones-text">
+    <h2 id="phones-title">I test from the bus.</h2>
+    <p>And from the car, the beach, and next to a parked bike. I tether, open the dashboard, see which chat is stuck and answer it. Then I read the diff and open the app it just changed, running at home, on my phone.</p>
+    <p>If it is one prompt away at the desk, it is one prompt away in seat 14.</p>
+  </div>
+  <figure>
+    <picture>
+      <source type="image/avif" srcset="img/phone-sessions-560.avif">
+      <img src="img/phone-sessions-560.webp" width="560" height="1212" loading="lazy" alt="The session list on a phone, with the chats that wait for an answer marked.">
+    </picture>
+    <picture>
+      <source type="image/avif" srcset="img/phone-chat-560.avif">
+      <img src="img/phone-chat-560.webp" width="560" height="1212" loading="lazy" alt="A chat on a phone: the request, the folded steps and the answer.">
+    </picture>
+    <picture>
+      <source type="image/avif" srcset="img/phone-changes-560.avif">
+      <img src="img/phone-changes-560.webp" width="560" height="1212" loading="lazy" alt="The diff on a phone.">
+    </picture>
+  </figure>
+</section>
+
 <section class="states section wrap" aria-labelledby="states-title">
   <h2 id="states-title">One word tells you where a chat stands.</h2>
   <ul>
@@ -7,7 +61,7 @@
         <strong>Idempotency key on new orders</strong>
         <p><b>Working</b> <span>You: the same order must never be saved twice</span></p>
       </div>
-      <p class="meaning">Claude is on it. Nothing for you to do.</p>
+      <p class="meaning">Claude is on it. Go get a coffee.</p>
     </li>
     <li class="state state-answer">
       <div class="row">
@@ -15,7 +69,7 @@
         <strong>Role filter for the users table</strong>
         <p><b>Answer</b> <span>Should the filter stay after a reload?</span></p>
       </div>
-      <p class="meaning">It asked you a question and waits for the reply.</p>
+      <p class="meaning">It asked you something and waits for the reply.</p>
     </li>
     <li class="state state-allow">
       <div class="row">
@@ -31,101 +85,54 @@
         <strong>Cart quantities</strong>
         <p><b>Done</b> <span>Quantities work: adding the same product raises its quantity</span></p>
       </div>
-      <p class="meaning">It finished. Read the result when you have time.</p>
+      <p class="meaning">Finished. Read it when you feel like it.</p>
     </li>
   </ul>
 </section>
 
-<section class="features section" id="features" aria-labelledby="features-title">
-  <h2 class="sr-only" id="features-title">Features</h2>
+<section class="desk section wrap" aria-labelledby="desk-title">
+  <div class="desk-head">
+    <h2 id="desk-title">Talk to it like a chat.</h2>
+    <p>Your message, the reply, and the steps in between folded into one line you can open. Attach a file, dictate, pick the model. There is no web terminal to squint at.</p>
+  </div>
+  <figure class="shot">
+    <picture>
+      <source media="(max-width: 720px)" type="image/avif" srcset="img/narrow-chat.avif" width="780" height="1340">
+      <source media="(max-width: 720px)" type="image/webp" srcset="img/narrow-chat.webp" width="780" height="1340">
+      <source type="image/avif" srcset="img/plate-chat-1240.avif 1240w, img/plate-chat-2480.avif 2480w" sizes="(max-width: 1288px) 100vw, 1240px">
+      <img src="img/plate-chat-1240.webp" width="1240" height="775" loading="lazy" alt="A chat: the request, six steps with the edited files, and the answer with a follow-up question.">
+    </picture>
+  </figure>
 
-  <article class="plate plate-chat wrap">
-    <div class="plate-text">
-      <h3>Talk to it like a chat.</h3>
-      <p>Every session is a conversation: your message, the reply, and the steps in between folded into one line you can open. Attach a file, dictate, pick the model. There is no web terminal to squint at.</p>
-    </div>
-    <figure>
-      <picture>
-        <source media="(max-width: 720px)" type="image/avif" srcset="img/narrow-chat.avif" width="548" height="894">
-        <source media="(max-width: 720px)" type="image/webp" srcset="img/narrow-chat.webp" width="548" height="894">
-        <source type="image/avif" srcset="img/plate-chat-800.avif 800w, img/plate-chat-1200.avif 1200w" sizes="(max-width: 960px) 100vw, 920px">
-        <img src="img/plate-chat-1200.webp" srcset="img/plate-chat-800.webp 800w, img/plate-chat-1200.webp 1200w" sizes="(max-width: 960px) 100vw, 920px" width="1200" height="726" loading="lazy" alt="A chat: the request, a short plan, six folded steps and the answer with a follow-up question.">
-      </picture>
-    </figure>
-  </article>
-
-  <article class="plate plate-changes wrap">
-    <div class="plate-text">
+  <div class="pair">
+    <div>
       <h3>See exactly what changed.</h3>
-      <p>The diff sits beside the conversation: every file the agent touched, line by line, before you commit anything.</p>
+      <p>The diff sits next to the chat. Every file the agent touched, line by line, before you commit anything.</p>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="img/pair-changes-1200.avif">
+          <img src="img/pair-changes-1200.webp" width="1200" height="1320" loading="lazy" alt="Three uncommitted files and their diff, line by line.">
+        </picture>
+      </figure>
     </div>
-    <figure>
-      <picture>
-        <source media="(max-width: 720px)" type="image/avif" srcset="img/narrow-changes.avif" width="540" height="820">
-        <source media="(max-width: 720px)" type="image/webp" srcset="img/narrow-changes.webp" width="540" height="820">
-        <source type="image/avif" srcset="img/plate-changes-800.avif 800w, img/plate-changes-1066.avif 1066w" sizes="(max-width: 960px) 100vw, 820px">
-        <img src="img/plate-changes-1066.webp" srcset="img/plate-changes-800.webp 800w, img/plate-changes-1066.webp 1066w" sizes="(max-width: 960px) 100vw, 820px" width="1066" height="1006" loading="lazy" alt="The changes view: three uncommitted files and their diff, line by line.">
-      </picture>
-    </figure>
-  </article>
-
-  <article class="plate plate-plan wrap">
-    <div class="plate-text">
+    <div>
       <h3>Follow the plan.</h3>
-      <p>Long work runs as a plan with phases and tasks. You see which task is running, which passed its checks, and the one question that blocks the next step. Plans are optional; the installer asks.</p>
+      <p>Long work runs as a plan: which task is running, which passed its checks, and the one question that blocks the next step.</p>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="img/pair-plan-1200.avif">
+          <img src="img/pair-plan-1200.webp" width="1200" height="1320" loading="lazy" alt="A plan with phases and tasks, a passed test run and one open question.">
+        </picture>
+      </figure>
     </div>
-    <figure>
-      <picture>
-        <source media="(max-width: 720px)" type="image/avif" srcset="img/phone-plan-527.avif" width="527" height="928">
-        <source media="(max-width: 720px)" type="image/webp" srcset="img/phone-plan-527.webp" width="527" height="928">
-        <source type="image/avif" srcset="img/plate-plan-800.avif 800w, img/plate-plan-1200.avif 1200w" sizes="(max-width: 960px) 180vw, 1140px">
-        <img src="img/plate-plan-1200.webp" srcset="img/plate-plan-800.webp 800w, img/plate-plan-1200.webp 1200w" sizes="(max-width: 960px) 180vw, 1140px" width="1200" height="760" loading="lazy" alt="A plan beside a chat: phases, tasks, a passed test run and one open question.">
-      </picture>
-    </figure>
-  </article>
+  </div>
 
-  <article class="plate plate-machine wrap">
-    <div class="plate-text">
-      <h3>The whole machine on one screen.</h3>
-      <p>CPU, memory, disk, network, and the GPU if it is an NVIDIA one. The dev servers that are running, and on which ports. What today would have cost at API prices and how much of your usage limit is left.</p>
-    </div>
-    <figure>
-      <picture>
-        <source media="(max-width: 720px)" type="image/avif" srcset="img/narrow-machine.avif" width="732" height="1238">
-        <source media="(max-width: 720px)" type="image/webp" srcset="img/narrow-machine.webp" width="732" height="1238">
-        <source type="image/avif" srcset="img/plate-machine-800.avif 800w, img/plate-machine-1200.avif 1200w, img/plate-machine-1600.avif 1600w" sizes="(max-width: 960px) 100vw, 1140px">
-        <img src="img/plate-machine-1200.webp" srcset="img/plate-machine-800.webp 800w, img/plate-machine-1200.webp 1200w, img/plate-machine-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 1140px" width="1600" height="1086" loading="lazy" alt="The machine screen: CPU, memory, GPU, network and disk, spend and usage limits, and three running dev servers.">
-      </picture>
-    </figure>
-  </article>
-
-  <article class="plate plate-phone wrap">
-    <div class="plate-text">
-      <h3>It fits a phone.</h3>
-      <p>The same dashboard, made for one thumb. Answer a question, allow a command or read a diff from wherever you are.</p>
-    </div>
-    <figure>
-      <picture class="phone-left">
-        <source type="image/avif" srcset="img/phone-chat-560.avif">
-        <img src="img/phone-chat-560.webp" width="560" height="1052" loading="lazy" alt="A chat on a phone.">
-      </picture>
-      <picture class="phone-mid">
-        <source type="image/avif" srcset="img/phone-sessions-560.avif">
-        <img src="img/phone-sessions-560.webp" width="560" height="1212" loading="lazy" alt="The session list on a phone, with the chats that wait for you marked.">
-      </picture>
-      <picture class="phone-right">
-        <source type="image/avif" srcset="img/phone-changes-560.avif">
-        <img src="img/phone-changes-560.webp" width="560" height="1212" loading="lazy" alt="A diff on a phone.">
-      </picture>
-    </figure>
-  </article>
-
-  <p class="also wrap">Also in the box, all optional: Codex chats next to Claude ones, a second Claude login for work, voice input with a local Whisper model, and push notifications.</p>
+  <p class="also">Also in the box, all optional: Codex chats next to Claude ones, a second Claude login for work, voice input with a local Whisper model, and push notifications.</p>
 </section>
 
 <section class="install section wrap" id="install" aria-labelledby="install-title">
   <h2 id="install-title">One command, then a conversation.</h2>
-  <p class="lede">Most tools hand you a README. This one hands you Claude Code, already open in your terminal, with one job: get {{PRODUCT}} running on this machine and tell you honestly what is still missing.</p>
+  <p class="lede">Most tools hand you a README and wish you luck. This one opens Claude Code in your terminal and lets it do the setup with you: it asks what you want, installs that, and tells you honestly what is still missing.</p>
   <div class="command" data-command>
     <code data-command-text><span class="seg">curl -fsSL</span> <span class="seg">https://{{DOMAIN}}</span><span class="seg">/install</span> <span class="seg">| bash</span></code>
     <button type="button" data-copy>Copy</button>
@@ -147,7 +154,7 @@
           <p>You get the link to your dashboard and a short list of what is not set up yet, with the way to add each thing later.</p>
         </li>
       </ol>
-      <p>Already installed? The same command notices and offers the update instead.</p>
+      <p>Already installed? The same command notices and offers the update instead. Hate it? <code>./install.sh --uninstall</code> takes the service out again.</p>
     </div>
 
     <div class="terminal" role="group" aria-label="What you see in the terminal">
@@ -184,11 +191,11 @@ Run it? [y/N]</pre>
 </section>
 
 <section class="yours section wrap" aria-labelledby="yours-title">
-  <h2 id="yours-title">It runs on your machine, not on ours.</h2>
+  <h2 id="yours-title">It runs on your machine, not on mine.</h2>
   <div class="yours-statements">
     <div>
       <h3>No dependencies.</h3>
-      <p>A small Node server with zero npm dependencies. No account with us and no server of ours in the middle.</p>
+      <p>A small Node server with zero npm dependencies. No account to make and no server of mine in the middle.</p>
     </div>
     <div>
       <h3>Closed by default.</h3>
@@ -216,6 +223,10 @@ Run it? [y/N]</pre>
   <details>
     <summary>Is it really free?</summary>
     <p>Yes. MIT licence, no paid tier, no account. You pay Anthropic for Claude as you already do.</p>
+  </details>
+  <details>
+    <summary>Do I need a gaming PC?</summary>
+    <p>No. Anything that stays on will do: an old desktop, a mini PC, a VPS. Claude itself runs at Anthropic, so the dashboard needs very little. The beefy part is for what you put next to it, like builds, databases and your own models.</p>
   </details>
   <details>
     <summary>Do I need Tailscale?</summary>
@@ -258,10 +269,13 @@ bash beast-dash-install.sh</code></pre>
   </details>
 </section>
 
-<section class="credit section wrap" aria-label="Credit">
-  <p>{{PRODUCT}} by {{MAKER}}, created by <a href="{{CREATOR_URL}}">{{CREATOR_NAME}}</a>. Built for daily use, shared for free.</p>
+<section class="credit section wrap" aria-label="Who made it">
+  <h2>You have a machine doing nothing too, don't you?</h2>
+  <p>There is no company here, no paid plan and nothing to sign up for. I use {{PRODUCT}} all day, so I shared it. Try it, and if it breaks, tell me.</p>
+  <p>Made by <a href="{{CREATOR_URL}}">{{CREATOR_NAME}}</a> and {{MAKER}}.</p>
   <div class="credit-links">
-    <a class="star" href="{{REPO_URL}}">Star it on GitHub</a>
+    <a class="star" href="#install">Install it</a>
+    <a href="{{REPO_URL}}">Star it on GitHub</a>
     <a href="{{REPO_URL}}/issues">Report a bug</a>
   </div>
 </section>
