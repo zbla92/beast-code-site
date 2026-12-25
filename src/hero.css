@@ -502,8 +502,34 @@
   margin-top: 16px;
 }
 
-@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
-  .hero.armed {
+@media (max-width: 720px) {
+  .hero {
+    --w: 78vw;
+  }
+
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+    padding-top: 12px;
+  }
+
+  .hero-scene {
+    margin-top: 20px;
+  }
+
+  .hero-copy,
+  .phone,
+  .captions {
+    order: 1;
+  }
+
+  .phone {
+    margin-top: 48px;
+  }
+}
+
+@media (scripting: enabled) and (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .hero:not(.landed) {
     --wait: 0;
   }
 
@@ -642,11 +668,11 @@
     width: max-content;
     max-width: calc(100vw - 2 * var(--side) - 340px);
     margin: 0;
-    opacity: min(clamp(0, calc((var(--lid) - var(--in)) * 25), 1), clamp(0, calc((var(--out) - var(--lid)) * 25), 1));
+    opacity: min(clamp(0, calc((var(--lid) - var(--in)) * 100), 1), clamp(0, calc((var(--out) - var(--lid)) * 100), 1));
   }
 
-  .captions li:nth-child(1) { --in: 0.14; --out: 0.36; width: 15rem; }
-  .captions li:nth-child(2) { --in: 0.54; --out: 0.72; }
+  .captions li:nth-child(1) { --in: 0.14; --out: 0.46; width: 15rem; }
+  .captions li:nth-child(2) { --in: 0.46; --out: 0.72; }
   .captions li:nth-child(3) { --in: 0.76; --out: 2; }
 
   .phone {

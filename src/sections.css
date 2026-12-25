@@ -700,6 +700,10 @@ html {
     gap: 0 16px;
   }
 
+  .bar {
+    flex-wrap: nowrap;
+  }
+
   .install .lede {
     margin-top: -24px;
   }
@@ -746,5 +750,12 @@ html {
 
   .plate-phone .phone-right {
     margin-left: -13%;
+  }
+}
+
+@media (max-width: 520px) {
+  .bar nav a[href="#features"],
+  .bar nav a[href="#faq"] {
+    display: none;
   }
 }
