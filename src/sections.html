@@ -1,58 +1,6 @@
-<section class="story section wrap" aria-labelledby="story-title">
-  <h2 id="story-title">A good machine was sitting unused.</h2>
-  <div class="story-text">
-    <p>I built a gaming PC for a sim rig: Ryzen 7, RTX 4070 SUPER. Then work on AI took over, up to 20 hours a day, and there was no time left to drive. The most powerful computer I own was sitting around doing nothing.</p>
-    <p>So I put it to use. It now runs the databases, backends and frontends I work on, and the Claude agents that write most of the code. I send a prompt from wherever I am, and the work happens at home.</p>
-    <p>With several agents running at once, terminal tabs stopped being enough. I could not tell which chat had finished and which one was waiting for my approval. I built {{PRODUCT}} to see all of it in one place.</p>
-  </div>
-</section>
-
-<section class="split section wrap" aria-labelledby="split-title">
-  <h2 id="split-title">The heavy work moved off my laptop.</h2>
-  <div class="split-cols">
-    <div>
-      <h3>The MacBook I carry</h3>
-      <ul>
-        <li>Opens the dashboard in a browser</li>
-        <li>Lasts about ten hours on battery</li>
-      </ul>
-    </div>
-    <div>
-      <h3>The gaming PC at home</h3>
-      <ul>
-        <li>Runs the databases, backends and dev servers</li>
-        <li>Runs several agents at the same time</li>
-        <li>Runs Hugging Face models on the GPU</li>
-        <li>Handles video editing</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="phones section wrap" id="features" aria-labelledby="phones-title">
-  <div class="phones-text">
-    <h2 id="phones-title">It works from a phone too.</h2>
-    <p>On a bus, in a café or at the beach, I open the dashboard, see which chat needs an answer, and reply. Then I read the diff and test the app it just changed, on the same phone.</p>
-    <p>The servers, the databases and the agents keep running at home. The phone only needs a connection.</p>
-  </div>
-  <figure>
-    <picture>
-      <source type="image/avif" srcset="img/phone-sessions-560.avif">
-      <img src="img/phone-sessions-560.webp" width="560" height="1212" loading="lazy" alt="The session list on a phone, with the chats that wait for an answer marked.">
-    </picture>
-    <picture>
-      <source type="image/avif" srcset="img/phone-chat-560.avif">
-      <img src="img/phone-chat-560.webp" width="560" height="1212" loading="lazy" alt="A chat on a phone: the request, the folded steps and the answer.">
-    </picture>
-    <picture>
-      <source type="image/avif" srcset="img/phone-changes-560.avif">
-      <img src="img/phone-changes-560.webp" width="560" height="1212" loading="lazy" alt="The diff on a phone.">
-    </picture>
-  </figure>
-</section>
-
-<section class="states section wrap" aria-labelledby="states-title">
-  <h2 id="states-title">One word tells you where a chat stands.</h2>
+<section class="states section wrap" id="features" aria-labelledby="states-title">
+  <h2 id="states-title">Stop checking what each agent is doing.</h2>
+  <p class="lede">Start several chats and let them work in parallel. Each one shows its state live, in one word, so you go straight to the chat that waits for you and leave the rest alone.</p>
   <ul>
     <li class="state state-working">
       <div class="row">
@@ -87,6 +35,51 @@
       <p class="meaning">Finished and ready to read.</p>
     </li>
   </ul>
+</section>
+
+<section class="split section wrap" aria-labelledby="split-title">
+  <h2 id="split-title">The load stays off your laptop.</h2>
+  <div class="split-cols">
+    <div>
+      <h3>The laptop you carry</h3>
+      <ul>
+        <li>Opens one browser tab</li>
+        <li>Keeps its memory and battery</li>
+        <li>Can be closed while the work goes on</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The computer that stays on</h3>
+      <ul>
+        <li>Runs the agents, all at the same time</li>
+        <li>Runs databases, backends and dev servers</li>
+        <li>Runs the builds and the tests</li>
+        <li>Runs your own models, if it has a GPU</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="phones section wrap" aria-labelledby="phones-title">
+  <div class="phones-text">
+    <h2 id="phones-title">Carry on from your phone.</h2>
+    <p>Open the dashboard on a bus or in a café, see which chat needs an answer, and reply. Then read the diff and test the app it just changed, on the same phone.</p>
+    <p>It connects to your computer over Tailscale, and it can send a notification when a chat needs you.</p>
+  </div>
+  <figure>
+    <picture>
+      <source type="image/avif" srcset="img/phone-sessions-560.avif">
+      <img src="img/phone-sessions-560.webp" width="560" height="1212" loading="lazy" alt="The session list on a phone, with the chats that wait for an answer marked.">
+    </picture>
+    <picture>
+      <source type="image/avif" srcset="img/phone-chat-560.avif">
+      <img src="img/phone-chat-560.webp" width="560" height="1212" loading="lazy" alt="A chat on a phone: the request, the folded steps and the answer.">
+    </picture>
+    <picture>
+      <source type="image/avif" srcset="img/phone-changes-560.avif">
+      <img src="img/phone-changes-560.webp" width="560" height="1212" loading="lazy" alt="The diff on a phone.">
+    </picture>
+  </figure>
 </section>
 
 <section class="desk section wrap" aria-labelledby="desk-title">
@@ -266,6 +259,15 @@ bash beast-dash-install.sh</code></pre>
     <summary>Is this an Anthropic product?</summary>
     <p>No. {{PRODUCT}} is an independent open source project, not affiliated with or endorsed by Anthropic. It runs the Claude Code that you install and sign in to yourself.</p>
   </details>
+</section>
+
+<section class="story section wrap" aria-labelledby="story-title">
+  <h2 id="story-title">Why I built it.</h2>
+  <div class="story-text">
+    <p>I built a gaming PC for a sim rig: Ryzen 7, RTX 4070 SUPER. Then work on AI took over, up to 20 hours a day, and there was no time left to drive. The most powerful computer I own was sitting around doing nothing.</p>
+    <p>So I put it to use. It now runs the databases, backends and frontends I work on, and the Claude agents that write most of the code. I send a prompt from a café, the MacBook lasts about ten hours on battery, and the heavy work happens at home.</p>
+    <p>With several agents running at once, terminal tabs stopped being enough. I could not tell which chat had finished and which one was waiting for my approval. I built {{PRODUCT}} to see all of it in one place.</p>
+  </div>
 </section>
 
 <section class="credit section wrap" aria-label="Who made it">

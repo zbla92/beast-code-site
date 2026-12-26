@@ -324,9 +324,13 @@ html {
   color: var(--haze);
 }
 
-.install .lede {
+.lede {
   max-width: var(--measure);
   margin: -16px 0 0;
+}
+
+.states .lede {
+  margin-bottom: 40px;
 }
 
 .install .command {
