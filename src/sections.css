@@ -209,6 +209,30 @@ html {
   margin-top: 1.1em;
 }
 
+.repos ul {
+  margin: 32px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+  list-style: none;
+}
+
+.repos li {
+  padding-block: 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.repos h3 {
+  margin: 0 0 8px;
+  font-size: var(--size-3);
+  font-weight: var(--weight-strong);
+  line-height: 1.3;
+}
+
+.repos li a {
+  display: inline-block;
+  margin-right: 24px;
+}
+
 .split-cols > :first-child {
   grid-column: 1 / 6;
 }
@@ -664,6 +688,10 @@ html {
 @media (max-width: 720px) {
   .bar nav {
     gap: 0 16px;
+  }
+
+  .bar nav a[href="#contribute"] {
+    display: none;
   }
 
   .bar {

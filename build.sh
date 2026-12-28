@@ -15,7 +15,7 @@ sha=$(sha256sum dist/install.sh 2>/dev/null || shasum -a 256 dist/install.sh)
 sha=${sha%% *}
 
 subst=()
-for key in PRODUCT MAKER DOMAIN REPO_URL BOOTSTRAP_REF CREATOR_NAME CREATOR_URL; do
+for key in PRODUCT MAKER DOMAIN REPO_URL MOBILE_REPO_URL BOOTSTRAP_REF CREATOR_NAME CREATOR_URL; do
   value=$(printf '%s' "${!key}" | sed -e 's/[\\&|]/\\&/g')
   subst+=(-e "s|\{\{$key\}\}|$value|g")
 done
