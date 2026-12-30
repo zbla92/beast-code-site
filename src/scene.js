@@ -2,6 +2,7 @@ const run = document.querySelector('[data-run]');
 
 if (run) {
   const LENGTH = 47;
+  const PACE = 3;
   const CPU = [22, 20, 24, 29, 14, 15, 20, 80, 23, 12, 11, 8, 78, 23, 9, 11, 14, 12, 16, 11, 9, 9, 13, 13, 15, 13, 9, 8, 13, 12, 9, 10, 24, 45, 45, 9, 7, 9, 18, 54];
   const MEM = [68, 68, 69, 68, 67, 67, 67, 71, 66, 66, 65, 64, 70, 67, 65, 66, 66, 67, 68, 67, 66, 65, 66, 66, 67, 68, 67, 67, 68, 68, 68, 66, 66, 67, 66, 66, 65, 65, 66, 69];
   const CORES = '25232122172116162549182419221617 22251823171915162929202417221315 27262226222318193536232821251718 31272728242721223854293325312121 17171216111509092224131711130809 18211316121511102120131712141010 20241720162014132742172317191314 78787880798078788587818378817779 27281823172116162947212820221516 21251114091107072016081307090505 17181014081206081816091209110606 15130808070705051211060906070504 76767676757573748786828876877274 19181927171914144651222717231216 14130809070807061117081207090506 14151112091108081618091309100708 16141316111309091744121511120809 16180912091107072718111208100707 17231316121511112831152112160911 21190912081106061924081108100506 14150912080906071313090907090707 12150809070906051314070907080606 21181113091207082125111409120708 15181114101209091921111412120909 19181316141512112425151813151012 15161013101209091735101309130908 12120911070906061814081108080607 12130710060806051411070806070506 16171014091308082433111509120809 16171113111208081819111410130808 12180911070907071512081009090607 17200712070906061621071006100606 26282226212418193331252622261920 45494445414536365551455143493739 44574343414338385256455043473840 15160809071007061513071006070606 09110608060805051013080805070605 17130709060705041322060805070505 20211620161814142224181915181615 52535153525346476566576354624751'.split(' ').map(line => line.match(/../g).map(Number));
@@ -32,6 +33,7 @@ if (run) {
     return { el, item: el.parentElement, from, rest };
   });
   const mac = one('mac');
+  const machine = one('machine');
   const ui = one('ui');
   const cursor = one('cursor');
   const cpu = one('cpu');
@@ -103,6 +105,7 @@ if (run) {
   let now = 0;
   let seen = false;
   let frame = 0;
+  let last = 0;
   let pressed;
 
   const draw = () => {
@@ -141,11 +144,12 @@ if (run) {
       });
       cpu.textContent = `${CPU[point]}%`;
       mem.textContent = `${MEM[point]}%`;
+      machine.style.setProperty('--load', CPU[point] / 100);
     }
 
     const lid = now < 15 ? 1 - between(3.8, 6.4, now) : between(26.2, 28.8, now);
     if (lid !== draw.lid) mac.style.setProperty('--lid', draw.lid = lid);
-    const up = ease(between(31.4, 32.8, now));
+    const up = ease(between(31.2, 33.6, now));
     if (up !== draw.up) stage.style.setProperty('--up', draw.up = up);
 
     if (now >= 18.4 && now < 26) {
@@ -172,10 +176,14 @@ if (run) {
     return LENGTH * between(0, span, top - track.getBoundingClientRect().top);
   };
 
-  const tick = () => {
+  const tick = time => {
+    const passed = Math.min(0.05, Math.max(0, time - last) / 1000);
+    last = time;
     if (pinned.matches) {
-      const goal = target();
-      now = Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * 0.18;
+      const gap = target() - now;
+      const most = Math.max(PACE, Math.abs(gap) * 0.3) * passed;
+      const move = gap * (1 - Math.exp(-7 * passed));
+      now = Math.abs(gap) < 0.02 ? now + gap : now + Math.min(most, Math.max(-most, move));
     }
     draw();
     frame = requestAnimationFrame(tick);
@@ -208,6 +216,7 @@ if (run) {
   }
 
   new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !seen && pinned.matches) now = target();
     seen = entry.isIntersecting;
     update();
   }).observe(stage);
