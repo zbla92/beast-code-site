@@ -583,17 +583,17 @@
   font-size: calc(12.5 * var(--u));
 }
 
-.live .log > .on {
+.live .log > .new {
   animation: run-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   interpolate-size: allow-keywords;
 }
 
-.live .ui .log.on,
-.live .ui-title.on {
+.live .ui .log.new,
+.live .ui-title.new {
   animation: run-fade 0.4s ease-out;
 }
 
-.live .ph-chat.on {
+.live .ph-chat.new {
   animation: run-push 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
