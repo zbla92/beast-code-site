@@ -234,6 +234,50 @@ html {
   margin-right: 24px;
 }
 
+.people ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 32px var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-image);
+}
+
+.people h3 {
+  margin: 16px 0 4px;
+  font-size: var(--size-2);
+  font-weight: var(--weight-strong);
+  line-height: 1.3;
+}
+
+.people .lede {
+  margin-bottom: 40px;
+}
+
+.people li p {
+  margin: 0;
+  color: var(--haze);
+  font-size: var(--size-1);
+}
+
+.people a {
+  color: var(--paper);
+  text-decoration-color: var(--haze);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.people a:hover {
+  color: var(--machine-blue);
+}
+
 .split-cols > :first-child {
   grid-column: 1 / 6;
 }
@@ -677,6 +721,10 @@ html {
   .needs {
     margin-top: 56px;
   }
+
+  .people ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 1024px) {
@@ -715,6 +763,10 @@ html {
 
   .terminal pre {
     font-size: 0.8em;
+  }
+
+  .people ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .phones figure {
