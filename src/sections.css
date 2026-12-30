@@ -234,98 +234,100 @@ html {
   margin-right: 24px;
 }
 
+.people .lede {
+  margin-bottom: 32px;
+}
+
 .people ul {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 2px;
-  overflow: hidden;
+  display: flex;
+  gap: 16px;
   margin: 0;
   padding: 0;
-  border-radius: 6px;
   list-style: none;
 }
 
 .people li {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  isolation: isolate;
-  height: 400px;
-  padding: 18px 16px;
-  background: color-mix(in srgb, var(--machine-blue) 42%, var(--night));
+}
+
+.people a,
+.people img {
+  display: block;
+  border-radius: 50%;
 }
 
 .people img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 74%;
-  object-fit: cover;
-  mix-blend-mode: luminosity;
-}
-
-.people li::before {
-  content: "";
-  position: absolute;
-  inset: 30% 0 0;
-  z-index: -1;
-  background: linear-gradient(transparent, var(--night) 62%);
-}
-
-.people li:hover img,
-.people li:focus-within img {
-  mix-blend-mode: normal;
-}
-
-.people .lede {
-  margin-bottom: 40px;
+  width: 76px;
+  height: 76px;
 }
 
 .people h3 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: var(--size-3);
   font-weight: var(--weight-display);
   font-stretch: var(--stretch-display);
-  line-height: 1;
-  letter-spacing: var(--tracking-display);
+  line-height: 1.1;
 }
 
 .people li p {
-  min-height: 4.2em;
   margin: 0;
-  color: color-mix(in srgb, var(--haze) 50%, var(--paper));
-  font-size: 0.9375rem;
+  color: var(--haze);
+  font-size: var(--size-1);
   line-height: 1.4;
 }
 
-.people a {
-  color: var(--paper);
-  text-decoration: none;
+@media (hover: hover) and (min-width: 721px) {
+  .people a {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
+  }
+
+  .people li:hover a,
+  .people li:focus-within a {
+    box-shadow: 0 0 0 3px var(--night), 0 0 0 5px var(--machine-blue);
+    transform: translateY(-4px);
+  }
+
+  .people li div {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    z-index: 1;
+    visibility: hidden;
+    width: 260px;
+    padding: 14px 16px;
+    border-radius: var(--radius-block);
+    background: var(--navy);
+    box-shadow: inset 0 0 0 1px var(--hairline), 0 20px 40px -12px var(--night);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+
+  .people li:hover div,
+  .people li:focus-within div {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.people a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
+@media (hover: none), (max-width: 720px) {
+  .people ul {
+    flex-direction: column;
+  }
 
-.people a:focus-visible {
-  outline: 0;
-}
+  .people li {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
 
-.people a:focus-visible::after {
-  outline: var(--focus-width) solid var(--you-orange);
-  outline-offset: calc(-1 * var(--focus-width));
-  border-radius: inherit;
-}
-
-.people li:hover a {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  .people img {
+    width: 60px;
+    height: 60px;
+  }
 }
 
 .split-cols > :first-child {
@@ -774,10 +776,6 @@ html {
 }
 
 @media (max-width: 1024px) {
-  .people ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .bar nav a {
     justify-content: center;
     min-width: var(--tap);
@@ -813,23 +811,6 @@ html {
 
   .terminal pre {
     font-size: 0.8em;
-  }
-
-  .people ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .people li {
-    height: 320px;
-    padding: 14px 12px;
-  }
-
-  .people h3 {
-    font-size: 1.5rem;
-  }
-
-  .people li p {
-    min-height: 5.6em;
   }
 
   .phones figure {
