@@ -1,7 +1,7 @@
 const run = document.querySelector('[data-run]');
 
 if (run) {
-  const LENGTH = 49;
+  const LENGTH = 47;
   const CPU = [22, 20, 24, 29, 14, 15, 20, 80, 23, 12, 11, 8, 78, 23, 9, 11, 14, 12, 16, 11, 9, 9, 13, 13, 15, 13, 9, 8, 13, 12, 9, 10, 24, 45, 45, 9, 7, 9, 18, 54];
   const MEM = [68, 68, 69, 68, 67, 67, 67, 71, 66, 66, 65, 64, 70, 67, 65, 66, 66, 67, 68, 67, 66, 65, 66, 66, 67, 68, 67, 67, 68, 68, 68, 66, 66, 67, 66, 66, 65, 65, 66, 69];
   const CORES = '25232122172116162549182419221617 22251823171915162929202417221315 27262226222318193536232821251718 31272728242721223854293325312121 17171216111509092224131711130809 18211316121511102120131712141010 20241720162014132742172317191314 78787880798078788587818378817779 27281823172116162947212820221516 21251114091107072016081307090505 17181014081206081816091209110606 15130808070705051211060906070504 76767676757573748786828876877274 19181927171914144651222717231216 14130809070807061117081207090506 14151112091108081618091309100708 16141316111309091744121511120809 16180912091107072718111208100707 17231316121511112831152112160911 21190912081106061924081108100506 14150912080906071313090907090707 12150809070906051314070907080606 21181113091207082125111409120708 15181114101209091921111412120909 19181316141512112425151813151012 15161013101209091735101309130908 12120911070906061814081108080607 12130710060806051411070806070506 16171014091308082433111509120809 16171113111208081819111410130808 12180911070907071512081009090607 17200712070906061621071006100606 26282226212418193331252622261920 45494445414536365551455143493739 44574343414338385256455043473840 15160809071007061513071006070606 09110608060805051013080805070605 17130709060705041322060805070505 20211620161814142224181915181615 52535153525346476566576354624751'.split(' ').map(line => line.match(/../g).map(Number));
@@ -36,7 +36,7 @@ if (run) {
   const cursor = one('cursor');
   const cpu = one('cpu');
   const mem = one('mem');
-  const toggle = one('run-toggle');
+  const track = one('run-track');
   const stage = one('run-stage');
 
   const bars = CORES[0].map(() => {
@@ -98,10 +98,10 @@ if (run) {
   };
   const mix = (a, b, x) => a.map((value, i) => value + (b[i] - value) * ease(x));
 
+  const moving = matchMedia('(prefers-reduced-motion: no-preference)');
+  const pinned = matchMedia('(min-height: 540px) and (prefers-reduced-motion: no-preference)');
   let now = 0;
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let seen = false;
-  let last = 0;
   let frame = 0;
   let pressed;
 
@@ -131,7 +131,9 @@ if (run) {
       }
     });
 
-    const point = Math.floor(now / 0.7) % CORES.length;
+    stage.dataset.step = steps.indexOf(step) + 1;
+
+    const point = Math.floor(performance.now() / 700) % CORES.length;
     if (point !== draw.point) {
       draw.point = point;
       bars.forEach((bar, i) => {
@@ -143,14 +145,14 @@ if (run) {
 
     const lid = now < 15 ? 1 - between(3.8, 6.4, now) : between(26.2, 28.8, now);
     if (lid !== draw.lid) mac.style.setProperty('--lid', draw.lid = lid);
-    const up = ease(now < 40 ? between(31.4, 32.8, now) : 1 - between(47.6, 48.8, now));
+    const up = ease(between(31.4, 32.8, now));
     if (up !== draw.up) stage.style.setProperty('--up', draw.up = up);
 
     if (now >= 18.4 && now < 26) {
       const start = [ui.offsetWidth * 0.62, ui.offsetHeight * 0.7];
       const [x, y] = now < 20.6
         ? mix(start, place('role'), between(18.6, 19.6, now))
-        : now < 22 ? mix(place('role'), place('keep'), between(20.6, 21.5, now)) : draw.rest;
+        : now < 22 ? mix(place('role'), place('keep'), between(20.6, 21.5, now)) : draw.rest ?? [start[0], ui.offsetHeight * 0.6];
       draw.rest = [x, y];
       cursor.style.transform = `translate(${x}px, ${y}px)`;
     }
@@ -164,45 +166,52 @@ if (run) {
     }
   };
 
-  const tick = time => {
-    now = (now + Math.min(100, time - last) / 1000) % LENGTH;
-    last = time;
+  const target = () => {
+    const span = track.offsetHeight - stage.offsetHeight;
+    const top = parseFloat(getComputedStyle(stage).top);
+    return LENGTH * between(0, span, top - track.getBoundingClientRect().top);
+  };
+
+  const tick = () => {
+    if (pinned.matches) {
+      const goal = target();
+      now = Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * 0.18;
+    }
     draw();
     frame = requestAnimationFrame(tick);
   };
 
   const update = () => {
-    const live = playing && seen;
+    const live = moving.matches && seen;
     run.classList.toggle('live', live);
-    toggle.textContent = playing ? 'Pause' : 'Play';
     cancelAnimationFrame(frame);
     for (const dot of dots) live ? dot.play() : dot.pause();
-    if (live) {
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
+    if (live) frame = requestAnimationFrame(tick);
   };
 
-  const jump = time => {
-    now = time;
-    if (now >= 22 && now < 26) draw.rest = [ui.offsetWidth * 0.5, ui.offsetHeight * 0.6];
+  const settle = () => {
+    now = pinned.matches ? target() : 18.2;
     draw();
+    update();
   };
 
-  toggle.addEventListener('click', () => {
-    playing = !playing;
-    update();
-  });
-
-  for (const { el, from, rest } of steps) {
-    el.addEventListener('click', () => jump(playing ? from : rest));
+  for (const { el, rest } of steps) {
+    el.addEventListener('click', () => {
+      if (pinned.matches) {
+        const span = track.offsetHeight - stage.offsetHeight;
+        scrollBy({ top: (rest - target()) / LENGTH * span, behavior: 'smooth' });
+      } else {
+        now = rest;
+        draw();
+      }
+    });
   }
 
   new IntersectionObserver(([entry]) => {
     seen = entry.isIntersecting;
     update();
-  }, { threshold: 0.3 }).observe(stage);
+  }).observe(stage);
 
-  jump(playing ? 0 : 18.2);
-  update();
+  pinned.addEventListener('change', settle);
+  settle();
 }
