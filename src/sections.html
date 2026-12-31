@@ -132,6 +132,79 @@
   <p class="also">Also included, all optional: bots with their own instructions, a second Claude login for work, voice input with a local Whisper model, and push notifications.</p>
 </section>
 
+<section class="rules section wrap" id="rules" aria-labelledby="rules-title">
+  <h2 id="rules-title">The rules our agents follow, and why.</h2>
+  <p class="lede">A long chat costs more and makes more mistakes. These rules keep each chat short. {{PRODUCT}} offers them when you install it and adds none unless you say yes.</p>
+  <figure class="scale">
+    <figcaption>Where a chat gets compacted, in tokens of context</figcaption>
+    <ul>
+      <li class="ours"><span>Our setting</span><i aria-hidden="true"></i><b>250k</b></li>
+      <li><span>Claude Code default</span><i aria-hidden="true"></i><b>400k</b></li>
+      <li><span>Full window</span><i aria-hidden="true"></i><b>1M</b></li>
+    </ul>
+  </figure>
+  <ol>
+    <li>
+      <div>
+        <h3>Compact at 250k.</h3>
+        <p>We set this in Claude Code ourselves. The install does not change your limit.</p>
+      </div>
+      <div>
+        <p>Chroma tested 18 models, and they <a href="https://www.trychroma.com/research/context-rot">got less reliable as the input grew</a>. Anthropic calls it <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">a gradient, not a cliff</a>. Every turn also sends the whole conversation again, so a long one costs more.</p>
+        <p class="limit">No study names 250k as the line. It is our choice. Uber <a href="https://www.uber.com/blog/efficient-software-factory/">compacts at 400k</a>.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Write the plan to a file.</h3>
+        <p>Large work starts with a plan: phases, tasks, decisions and open questions.</p>
+      </div>
+      <div>
+        <p>What exists only in the chat is lost when the chat is cleared. Anthropic's research agent <a href="https://www.anthropic.com/engineering/multi-agent-research-system">saves its plan outside the context</a> for the same reason.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Clear after each step.</h3>
+        <p>The next step starts with an empty context and reads the plan. You can change this to each phase, or never.</p>
+      </div>
+      <div>
+        <p>The Claude Code docs say to <a href="https://code.claude.com/docs/en/best-practices">start a fresh session to build from a written spec</a>. In another study, models did <a href="https://arxiv.org/abs/2505.06120">39% worse on average</a> when a task came in pieces over a conversation instead of in one full message.</p>
+        <p class="limit">That study used simulated chats. It did not test clearing.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Send the heavy reading away.</h3>
+        <p>A subagent reads the many files or the long log and returns a short answer.</p>
+      </div>
+      <div>
+        <p>Anthropic describes subagents that use tens of thousands of tokens and <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">return 1,000 to 2,000</a>. Uber moved one skill into a subagent with its own choice of model, and <a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/">each run cost 46% less</a>.</p>
+        <p class="limit">Another Uber skill showed no saving in its first week.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Match the model to the job.</h3>
+        <p>Opus for foundations, risky code and reviews. Sonnet for work that follows an example. Haiku for checks and searches.</p>
+      </div>
+      <div>
+        <p>Of its model defaults, Uber found a cheaper model for subagents to be <a href="https://www.uber.com/blog/efficient-software-factory/">the one with the most impact</a>. In Anthropic's test, Opus leading Sonnet subagents <a href="https://www.anthropic.com/engineering/multi-agent-research-system">beat Opus alone by 90%</a>.</p>
+        <p class="limit">Anthropic measured research, not coding, and says most coding has less to split up.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Done means checked.</h3>
+        <p>The agent runs the check and looks at the result before it says that something works.</p>
+      </div>
+      <div>
+        <p>The Claude Code docs ask for the same: <a href="https://code.claude.com/docs/en/best-practices">give Claude something it can run that passes or fails</a>.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
 <section class="story section wrap" aria-labelledby="fork-title">
   <h2 id="fork-title">Take it and change it.</h2>
   <div class="story-text">

@@ -455,6 +455,107 @@ html {
   margin-bottom: 40px;
 }
 
+.rules .lede {
+  margin-bottom: 48px;
+}
+
+.rules a {
+  color: var(--machine-blue);
+  text-underline-offset: 4px;
+}
+
+.scale {
+  margin: 0 0 56px;
+}
+
+.scale figcaption {
+  margin-bottom: 14px;
+  color: var(--haze);
+  font-size: var(--size-1);
+}
+
+.scale ul,
+.rules ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scale li {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr) 3em;
+  gap: 16px;
+  align-items: center;
+  padding-block: 6px;
+}
+
+.scale i {
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(var(--haze), var(--haze)) 0 / var(--share, 100%) 100% no-repeat var(--navy);
+}
+
+.scale li:nth-child(1) {
+  --share: 25%;
+}
+
+.scale li:nth-child(2) {
+  --share: 40%;
+}
+
+.scale .ours i {
+  background-image: linear-gradient(var(--machine-blue), var(--machine-blue));
+}
+
+.scale b {
+  font-weight: var(--weight-strong);
+  text-align: right;
+}
+
+.rules ol {
+  border-top: 1px solid var(--hairline);
+}
+
+.rules ol > li {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  padding-block: 32px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.rules ol div:first-child {
+  grid-column: 1 / 6;
+}
+
+.rules ol div:last-child {
+  grid-column: 6 / -1;
+  max-width: 34em;
+}
+
+.rules h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: var(--size-4);
+  font-weight: var(--weight-display);
+  font-stretch: var(--stretch-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+}
+
+.rules ol p {
+  margin: 0;
+}
+
+.rules ol p + p {
+  margin-top: 10px;
+}
+
+.rules .limit {
+  color: var(--haze);
+  font-size: var(--size-1);
+}
+
 .install .command {
   max-width: 800px;
   margin-top: 32px;
@@ -748,6 +849,14 @@ html {
     margin-top: 32px;
   }
 
+  .rules ol > li {
+    display: block;
+  }
+
+  .rules ol div + div {
+    margin-top: 16px;
+  }
+
   .state .meaning {
     padding: 8px 0 20px;
   }
@@ -832,6 +941,16 @@ html {
 }
 
 @media (max-width: 520px) {
+  .scale li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+  }
+
+  .scale i {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
   .bar nav a[href="#features"],
   .bar nav a[href="#faq"] {
     display: none;
