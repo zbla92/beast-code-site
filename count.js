@@ -1,8 +1,6 @@
-import crypto from 'crypto'
 import fs from 'fs'
 
 const FOLDER = '/reports'
-const KEY_SHA256 = '7d926674570ed1cce168b3538ce6d6fad84a68d384b6ece720781f89c08c9d3b'
 const FILE = /^pings-\d{4}-\d\d\.jsonl$/
 
 const day = (time) => new Date(time).toISOString().slice(0, 10)
@@ -32,8 +30,6 @@ function receive(r) {
 }
 
 function show(r) {
-  const key = (r.headersIn.Authorization || '').replace('Bearer ', '')
-  if (crypto.createHash('sha256').update(key).digest('hex') !== KEY_SHA256) return r.return(404)
   const counts = { days: {}, weeks: {}, months: {}, first: {}, versions: {}, os: {} }
   const today = day(Date.now())
   fs.readdirSync(FOLDER).filter((name) => FILE.test(name)).sort().slice(-13).forEach((name) => {
